@@ -119,14 +119,20 @@ $('.hero').onpointerleave=()=>face.removeAttribute('style');
 
 const article = parts => '<div class="article">'+parts.map(([label,body])=>'<h4>'+label+'</h4><p>'+body+'</p>').join('')+'</div>';
 $('#cards').innerHTML=works.map(w=>`<button class="project" data-work="${w.id}" aria-haspopup="dialog" aria-label="${w.title} 프로젝트 보기">
-  <span aria-hidden="true"><span class="cover"><span class="media"><img src="assets/${w.id}.webp" width="1536" height="1024" alt=""></span></span></span>
+  <span aria-hidden="true"><span class="cover"><span class="media"><img src="assets/${w.id}-diagram.svg" width="1536" height="1024" alt=""></span></span></span>
   <span class="info"><b>${w.title}</b><span class="tagline">${w.tagline}</span><span class="tags">${tags(w.stack)}</span></span></button>`).join('');
-const marks = {
-  medibot:'<svg viewBox="0 0 96 96" width="84" aria-hidden="true"><g transform="rotate(39 48 48)"><rect x="27" y="9" width="42" height="78" rx="21" fill="white"/><path d="M27 48h42v18a21 21 0 0 1-42 0z" fill="#4b8bed"/><path d="M37 32v-2a11 11 0 0 1 11-11" fill="none" stroke="#bdd8ff" stroke-linecap="round" stroke-width="5"/></g><path d="M75 11v14M68 18h14" stroke="#348375" stroke-width="5" stroke-linecap="round"/></svg>',
-  ink:'<svg viewBox="0 0 96 96" width="84" aria-hidden="true"><circle cx="48" cy="48" r="35" fill="#ec632e"/><path d="M12 59 31 27 48 69 66 27 84 59 48 44Z" stroke="#fff5db" stroke-width="2.6" fill="none"/><g fill="#fff5db"><circle cx="31" cy="27" r="4"/><circle cx="66" cy="27" r="4"/><circle cx="48" cy="69" r="4"/><circle cx="48" cy="44" r="4"/></g></svg>'
+const diagrams = {
+  motion:['연속 영상','움직임 추적','압박 깊이 추정'],
+  edge:['실습 영상','Jetson 검출','Spark 판정'],
+  capture:['다중 촬영','재생 시점 동기화','선택 전송'],
+  medibot:['일정 등록','복약 알림','기록 확인'],
+  ink:['문양 선택','획 연결','이야기 진행']
 };
+function projectFigure(w){
+  return '<figure class="project-diagram"><img src="assets/'+w.id+'-diagram.svg" alt="'+w.title+' 설명용 도식" width="600" height="400"><figcaption>'+diagrams[w.id].map(t=>'<span>'+t+'</span>').join('')+'</figcaption><small>기능 설명을 위해 재구성한 예시입니다.</small></figure>';
+}
 $('#side').innerHTML=sideProjects.map(p=>`<button class="sideproject" data-work="${p.id}" aria-haspopup="dialog">
-  <span class="miniart ${p.id}">${marks[p.id]}</span>
+  <span class="miniart ${p.id}"><img src="assets/${p.id}-diagram.svg" alt=""></span>
   <span><span class="category">${p.category}</span><b>${p.title}</b><span class="tagline">${p.tagline}</span></span>
   ${icon('plus',22)}</button>`).join('');
 const viewButtons=all('[data-view]');
@@ -177,15 +183,20 @@ all('[data-work]').forEach(btn=>btn.onclick=()=>{
     if(i){
       panel.innerHTML='<div class="example"></div>';
       cleanup=demos[w.id]($('.example',panel));
-    }else panel.innerHTML=stats+article(w.article);
+    }else panel.innerHTML=projectFigure(w)+stats+article(w.article);
   });
-  tabs[(btn.hasAttribute('data-visual') || w.id==='ink')?1:0].click();
+  tabs[(btn.hasAttribute('data-visual'))?1:0].click();
 });
 all('[data-resume]').forEach(b=>b.onclick=()=>{
   openModal('이력서',`<div class="resume">
     <h3>${profile.name} <small>${profile.role}</small></h3>
-    <p><a href="${profile.github}" target="_blank" rel="noopener">github.com/ohdoyoung</a> · <a href="${profile.blog}" target="_blank" rel="noopener">velog.io/@ohdoyoung</a></p>
-    <p>${profile.bio}</p>
+    <p class="cv-contact"><a href="mailto:dhehdud456@naver.com">dhehdud456@naver.com</a> <a href="https://ohdoyoung.github.io/">포트폴리오</a> <a href="${profile.github}" target="_blank" rel="noopener">github.com/ohdoyoung</a> <a href="${profile.blog}" target="_blank" rel="noopener">velog.io/@ohdoyoung</a></p>
+    <h4>강점</h4>
+    <div class="strengths">
+      <p><strong>모델 구현부터 장비 연동까지</strong> 영상 분석 모델을 직접 만들고 C++ 엔진과 엣지 장비에 연결합니다.</p>
+      <p><strong>측정으로 찾는 병목</strong> 프레임 처리와 전송 시간을 나눠 측정하고, 지연이 큰 단계부터 개선합니다.</p>
+      <p><strong>결과를 검증하는 습관</strong> 같은 녹화로 Python과 C++의 출력을 대조하고, 미측정 사례도 따로 기록합니다.</p>
+    </div>
     <h4>경력</h4>${jobs}
     <h4>실무 프로젝트</h4>
     ${works.map(w=>'<strong>'+w.title+'</strong><p>'+w.cv+'</p>').join('')}
