@@ -9,7 +9,10 @@ const profile = {
   github: "https://github.com/ohdoyoung",
   blog: "https://velog.io/@ohdoyoung/posts",
   skills: ["Computer Vision", "Edge AI", "C++20", "Python", "OpenCV", "FastAPI", "JavaScript", "Docker"],
-  jobs: [["현재", "달구 · DALLGOO", "AI Solutions Developer"]]
+  jobs: [
+    ["2026.07 – 현재", "달구 · DALLGOO", "AI Solutions Developer"],
+    ["2025.10 – 2026.06", "하이시큐어", "정보보안 엔지니어 · 대전 지역 공공기관 유지보수"]
+  ]
 };
 
 // 실무 사례. 회사 코드, 내부 문서 주소, 원본 영상은 포함하지 않습니다.

@@ -53,23 +53,26 @@
           <button class="btn outline" data-resume><i data-icon="file"></i>이력서 보기</button>
         </div>
       </div>
-      <div class="art">
+      <div class="art" id="pixel">
         <svg class="rays" viewBox="0 0 68 65" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" aria-hidden="true">
           <path d="M6 32Q10 20 14 5M23 39Q36 21 49 12M33 55L63 45"/>
         </svg>
         <svg class="shine" viewBox="0 0 60 64" aria-hidden="true"><path d="M31 1C34 23 40 29 59 32C39 35 34 42 30 63C27 42 21 35 1 32C21 28 26 23 31 1Z" fill="currentColor"/></svg>
         <svg class="shine mini" viewBox="0 0 60 64" aria-hidden="true"><path d="M31 1C34 23 40 29 59 32C39 35 34 42 30 63C27 42 21 35 1 32C21 28 26 23 31 1Z" fill="currentColor"/></svg>
-        <button id="mascot" aria-label="컴퓨터 표정 바꾸기" title="클릭해서 표정을 바꿔보세요">
+        <button id="mascot" aria-label="픽셀 표정 바꾸기" aria-describedby="pixel-caption">
           <img src="assets/pixel.webp" width="1254" height="1254" alt="주황색 레트로 컴퓨터와 키보드" draggable="false" fetchpriority="high">
           <span class="hat" aria-hidden="true"></span>
           <svg class="screen" viewBox="0 0 180 132" aria-hidden="true">
             <g id="expression" fill="currentColor"></g>
           </svg>
         </button>
-        <button type="button" class="pixel-badge" id="meet-pixel" aria-haspopup="dialog">
-          <svg aria-hidden="true" viewBox="0 0 36 28" width="18" fill="var(--accent)"><path d="M4 0h12v4h4V0h12v4h4v12h-4v4h-4v4h-4v4H12v-4H8v-4H4v-4H0V4h4Z"/></svg>
-          Pixel <b>Lv. 27</b><svg width="13" height="13" fill="none" aria-hidden="true" viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        </button>
+        <p class="pixel-caption" id="pixel-caption">
+          <span class="pixel-name">
+            <svg aria-hidden="true" viewBox="0 0 36 28" width="17" fill="var(--accent)"><path d="M4 0h12v4h4V0h12v4h4v12h-4v4h-4v4h-4v4H12v-4H8v-4H4v-4H0V4h4Z"/></svg>
+            Pixel <b>Lv. 27</b>
+          </span>
+          <span>Codex 사용량에 따라<br> 자라는 마스코트예요.</span>
+        </p>
       </div>
     </section>
     <section class="block work" id="projects">
