@@ -14,100 +14,23 @@ const profile = {
   ]
 };
 
-// 각 분야의 주요 기술과 프로젝트에서 함께 사용한 도구를 구분합니다.
+// Skills와 인쇄용 이력서가 같은 목록을 사용합니다.
 const skillGroups = [
-  {
-    area:"AI·데이터", title:"컴퓨터 비전 · 머신러닝", icon:"vision",
-    note:"가슴압박의 움직임을 추적해 시점과 깊이를 추정했습니다.",
-    primary:["Computer Vision","OpenCV","PyTorch","scikit-learn","Core ML"],
-    tools:["Optical Flow","CNN","KNN","Ollama","OpenAI API"]
-  },
-  {
-    area:"AI·데이터", title:"데이터 분석 · 모델 변환", icon:"chart",
-    note:"습관 추천 모델을 학습하고 iOS에서 실행할 수 있게 변환했습니다.",
-    primary:["NumPy","pandas","Jupyter Notebook","ONNX","coremltools"],
-    tools:["skl2onnx","onnxmltools","onnx-coreml","Kiwi (kiwipiepy)","Levenshtein","Pillow","pykrx","yfinance","mglearn"]
-  },
-  {
-    area:"언어·시스템", title:"프로그래밍 언어", icon:"code",
-    note:"영상 처리 엔진부터 API, 모바일 앱과 웹 인터페이스까지 개발했습니다.",
-    primary:["C++20","Python","Java","TypeScript","JavaScript","Swift","Dart"],
-    tools:["SQL","C#","GDScript","GLSL","Shell","PowerShell"]
-  },
-  {
-    area:"언어·시스템", title:"엣지 장비 · 운영체제", icon:"chip",
-    note:"카메라와 분석 장비를 연결하고 영상 저장과 전송을 최적화했습니다.",
-    primary:["Edge AI","Linux","NVIDIA Jetson","DGX Spark","ARM64"],
-    tools:["ROCK 5C","NAS","macOS","Windows","launchd","Windows Forms","PySide6"]
-  },
-  {
-    area:"서버·DB", title:"백엔드 · 통신", icon:"server",
-    note:"장비를 제어하는 서버와 앱에서 기록을 주고받는 API를 만들었습니다.",
-    primary:["FastAPI","Spring Boot","Flask","Node.js","REST API","WebSocket"],
-    tools:["Pydantic","Uvicorn","HTTPX","APScheduler","Flask-CORS","Spring Security Crypto","Lombok","ws","Watchdog","PyYAML"]
-  },
-  {
-    area:"서버·DB", title:"데이터베이스 · ORM", icon:"data",
-    note:"복약 일정과 이력을 저장하고 앱의 조회 화면과 연결했습니다.",
-    primary:["MySQL","PostgreSQL","SQLite","Spring Data JPA","SQLAlchemy"],
-    tools:["Hibernate","Alembic","Drizzle ORM","Cloudflare D1","asyncpg","aiosqlite","Psycopg","MariaDB Connector/J"]
-  },
-  {
-    area:"웹", title:"프론트엔드", icon:"layout",
-    note:"웹 대시보드와 프로젝트별 인터랙티브 데모를 구현했습니다.",
-    primary:["React","Next.js","Vue 3","HTML5","CSS3","Tailwind CSS"],
-    tools:["React Router","Vue Router","TanStack Query (React Query · Vue Query)","Zustand","Pinia","Axios","jQuery","Thymeleaf","vinext","JSZip"]
-  },
-  {
-    area:"웹", title:"시각화 · 브라우저 API", icon:"pen",
-    note:"프레임 속도가 다른 화면의 재생 시점을 맞추고 드로잉 입력을 처리했습니다.",
-    primary:["SVG","Canvas","GSAP","Apache ECharts","Chart.js"],
-    tools:["Pointer Events","Web Audio API","Web Storage","Geolocation API","Lucide","React Icons","Font Awesome","Sharp"]
-  },
-  {
-    area:"모바일·게임", title:"iOS", icon:"phone",
-    note:"앱의 음악 검색, 로컬 데이터 저장과 홈 화면 위젯을 구현했습니다.",
-    primary:["SwiftUI","UIKit","Core Data","WidgetKit","Combine","MusicKit"],
-    tools:["ActivityKit","App Intents","UserNotifications","URLSession","Foundation","Xcode"]
-  },
-  {
-    area:"모바일·게임", title:"Flutter · Firebase", icon:"layers",
-    note:"복약 관리 앱의 화면과 알림을 만들고 습관 관리 앱에 인증과 저장 기능을 연결했습니다.",
-    primary:["Flutter","Riverpod","Firebase Auth","Cloud Firestore","Realtime Database"],
-    tools:["Firebase Storage","go_router","Freezed","SharedPreferences","Geolocator","Image Picker","TableCalendar","Flutter Local Notifications","Flutter TypeAhead","Permission Handler","intl","timezone"]
-  },
-  {
-    area:"모바일·게임", title:"게임 · 3D 그래픽", icon:"cube",
-    note:"3D 장면과 게임 입력을 구현하고 그래픽 자산을 제작했습니다.",
-    primary:["Godot","Three.js","WebGL 2","Blender"],
-    tools:["Blender Python API","glTF / GLB","embreex","System.Drawing","FontTools"]
-  },
-  {
-    area:"서버·DB", title:"외부 API · 서비스 연동", icon:"plug",
-    note:"지도와 음악 검색, 메일과 캘린더 데이터를 앱과 웹에서 활용했습니다.",
-    primary:["OAuth 2.0","Kakao Maps API","Apple Music API","Spotify Web API"],
-    tools:["Gmail API","Google Calendar API","GitHub API","OpenWeatherMap","IMAP","Keyring"]
-  },
-  {
-    area:"개발 환경", title:"배포 · 빌드", icon:"box",
-    note:"빌드와 테스트를 자동화하고 엣지 장비와 웹에 배포했습니다.",
-    primary:["Docker","Docker Compose","GitHub Actions","GitLab CI","GitHub Pages","Cloudflare Workers"],
-    tools:["Git","Vite","esbuild","PostCSS","Maven","Gradle (Kotlin DSL)","CocoaPods","npm","pnpm","Wrangler","Render","Hatchling","setuptools"]
-  },
-  {
-    area:"개발 환경", title:"테스트 · 코드 품질", icon:"check",
-    note:"API와 UI 동작을 검증하고 코드 포맷과 타입을 점검했습니다.",
-    primary:["pytest","JUnit","Playwright","Vitest","Testing Library"],
-    tools:["pytest-asyncio","pytest-cov","Vue Test Utils","Flutter Test","jsdom","ESLint","Prettier","Ruff","mypy","Bandit","Semgrep","통합 테스트 환경의 Redis · Nginx · OpenSSH"]
-  }
-];
-
-const resumeSkills = [
-  ["언어","C++20, Python, Java, TypeScript, JavaScript, Swift, Dart, SQL"],
-  ["AI · 비전","OpenCV, PyTorch, scikit-learn, Core ML, ONNX, NumPy, pandas"],
-  ["서버 · DB","FastAPI, Spring Boot, Flask, Node.js, MySQL, PostgreSQL, SQLite, Firebase"],
-  ["웹 · 앱","React, Next.js, Vue, Tailwind CSS, SwiftUI, Flutter, Three.js, Godot"],
-  ["환경 · 테스트","Linux, Jetson, Docker, GitHub Actions, GitLab CI, pytest, Playwright"]
+  ["AI · 컴퓨터 비전", [
+    ["C++20", "cplusplus"], ["Python", "python"], ["OpenCV", "opencv"], ["PyTorch", "pytorch"]
+  ]],
+  ["백엔드 · DB", [
+    ["Java", "java"], ["Spring Boot", "springboot"], ["FastAPI", "fastapi"], ["MySQL", "mysql"]
+  ]],
+  ["프론트엔드", [
+    ["JavaScript", "javascript"], ["TypeScript", "typescript"], ["React", "react"], ["Vue.js", "vuejs"]
+  ]],
+  ["모바일", [
+    ["Swift", "swift"], ["Dart", "dart"], ["Flutter", "flutter"], ["Firebase", "firebase"]
+  ]],
+  ["엣지 · 인프라", [
+    ["NVIDIA Jetson", "nvidia"], ["Linux", "linux"], ["Docker", "docker"], ["GitHub Actions", "githubactions"]
+  ]]
 ];
 
 // 실무 사례. 회사 코드, 내부 문서 주소, 원본 영상은 포함하지 않습니다.
