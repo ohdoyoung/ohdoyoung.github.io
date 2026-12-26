@@ -168,9 +168,50 @@ dialog.onclick=e=>{
 };
 dialog.onclose=()=>{clearDemo();inside.replaceChildren()};
 const pages = [...works,...sideProjects];
-const demoLabels = {motion:'성능 비교',edge:'연결 시뮬레이션',capture:'동기화 체험',medibot:'화면 체험',ink:'문양 그리기'};
+const demoLabels = {edge:'연결 시뮬레이션',capture:'동기화 체험',medibot:'화면 체험',ink:'문양 그리기'};
+function openMotion(w,fromNotes){
+  const chapters=[
+    {
+      name:'모델 구현',
+      intro:'마네킹을 누르는 영상을 분석해 가슴압박 시점과 깊이를 추정하는 cpr_motion을 직접 구현했습니다.',
+      stack:['Optical Flow','Feature Fusion','CNN Ensemble'],
+      body:projectFigure(w)+article([
+        ['영상에서 압박 한 번 찾기','옵티컬 플로우로 손과 마네킹의 움직임을 추적했습니다. 손이 내려가기 시작한 순간과 가장 깊이 눌린 순간을 찾고, 압박 전후 20프레임을 분석했습니다.'],
+        ['CNN 7개로 깊이 추정하기','움직임과 윤곽을 따로 분석한 모델 3개, 같은 위치에서 두 특징을 결합한 모델 3개, 움직임만 읽는 모델 1개를 구성했습니다. 각 예측값을 깊이 구간의 경계에서 보정해 최종 깊이를 계산했습니다.']
+      ])+`<div class="stats"><div><b>2.95 mm</b><span>깊이 평균 절대오차</span></div><div><b>1,615회</b><span>전체 1,633회 중 깊이 측정</span></div></div>
+      <p class="model-note">학습과 모델 선택에 쓰지 않은 녹화 32경기에서 평가했습니다. 오차는 미측정 18회를 제외하고 계산했습니다.</p>`
+    },
+    {
+      name:'C++ 최적화',
+      intro:'Python으로 작성한 비전 처리와 채점 로직을 C++ 엔진으로 옮겼습니다. 엣지 장비에서 중복 연산과 전송 대기를 줄여 화면 지연 중앙값을 34.8% 낮췄습니다.',
+      stack:['C++20','ARM64','ROCK 5C'],
+      body:'<div class="example"></div>'+article([
+        ['한 번 회전한 프레임을 두 분석에 공유','자세 추정과 압박 분석이 같은 프레임을 사용하도록 바꿨습니다. 압박 깊이를 계산하는 동안 다음 프레임의 움직임을 추적하도록 작업을 겹쳤습니다.'],
+        ['전송을 기다리는 영상은 최신 프레임으로 교체','전송 중인 프레임은 끝까지 보내고 대기 중인 프레임만 교체했습니다. 압박 위치는 계속 갱신하면서 화면 효과를 그리는 횟수는 줄였습니다.'],
+        ['Python과 C++ 결과 대조','개발 환경에서 압박 7,592건과 경기 요약 160건을 기존 Python 결과와 대조해 이식한 코드를 검증했습니다.']
+      ])
+    }
+  ];
+  openModal(w.title,`<div class="modtabs" role="group" aria-label="소생의 달인 페이지">
+    ${chapters.map((c,i)=>`<button>0${i+1}　${c.name}</button>`).join('')}</div>
+    <div id="panel" class="motion-pages"></div>`);
+  const tabs=all('.modtabs button',inside),panel=$('#panel',inside);
+  function show(i){
+    const c=chapters[i];
+    selectButton(tabs,tabs[i]);
+    panel.innerHTML=`<p class="description">${c.intro}</p>${c.body}
+      <div class="tags">${tags(c.stack)}</div>
+      <div class="chapter-nav"><span>${i+1} / 2</span><button class="btn ${i?'outline':'black'}">${i?'← 모델 구현':'C++ 최적화 →'}</button></div>`;
+    if(i) demos.motion($('.example',panel));
+    $('.chapter-nav button',panel).onclick=()=>{show(1-i);tabs[1-i].focus({preventScroll:true})};
+    dialog.scrollTop=0;
+  }
+  tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+  show(fromNotes?1:0);
+}
 all('[data-work]').forEach(btn=>btn.onclick=()=>{
   const w=pages.find(p=>p.id===btn.dataset.work);
+  if(w.id==='motion')return openMotion(w,btn.hasAttribute('data-visual'));
   const stats = w.facts ? '<div class="stats">'+w.facts.map(([value,label])=>'<div><b>'+value+'</b><span>'+label+'</span></div>').join('')+'</div>' : '';
   openModal(w.title,`<p class="description">${w.summary}</p>
     <div class="modtabs"><button>${w.facts?'구현과 검증':'프로젝트 소개'}</button><button>${demoLabels[w.id]}</button></div>
