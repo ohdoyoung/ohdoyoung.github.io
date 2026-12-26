@@ -551,3 +551,20 @@ dialog:has(.motion-pages) .modtabs{margin-top:12px;gap:clamp(12px,4vw,25px)}
   .strengths p{margin:5px 0;font-size:10.5pt}
   .cv-skills .skill-line{padding:6px 0}
 }
+
+.cv-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:18px;row-gap:10px}
+.cv-heading img{grid-column:2;grid-row:1/3;width:100px;height:auto;border-radius:9px;align-self:center;border:1px solid var(--line)}
+.cv-heading h3{align-self:end;margin:0}
+.cv-heading .cv-contact{align-self:start}
+@media screen and (max-width:760px){
+  .cv-heading{column-gap:10px}
+  .cv-heading img{width:clamp(74px,22vw,94px);grid-row:1}
+  .cv-heading h3{align-self:center;font-size:1.6rem}
+  .cv-heading h3 small{font-size:.97rem}
+  .cv-heading .cv-contact{grid-column:1/-1;flex-direction:row;column-gap:14px;font-size:.95rem}
+}
+@media print{
+  .cv-heading img{width:23mm;border-radius:2mm}
+  .cv-heading .cv-contact{font-size:10pt;gap:4px 12px}
+  .cv-heading{row-gap:7px}
+}

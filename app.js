@@ -230,8 +230,10 @@ all('[data-work]').forEach(btn=>btn.onclick=()=>{
 });
 all('[data-resume]').forEach(b=>b.onclick=()=>{
   openModal('이력서',`<div class="resume">
+    <div class="cv-heading"><img src="assets/resume-photo.jpg" alt="오도영" width="413" height="532">
     <h3>${profile.name} <small>${profile.role}</small></h3>
     <p class="cv-contact"><a href="mailto:dhehdud456@naver.com">dhehdud456@naver.com</a> <a href="https://ohdoyoung.github.io/">포트폴리오</a> <a href="${profile.github}" target="_blank" rel="noopener">github.com/ohdoyoung</a> <a href="${profile.blog}" target="_blank" rel="noopener">velog.io/@ohdoyoung</a></p>
+    </div>
     <h4>강점</h4>
     <div class="strengths">
       <p><strong>모델 구현부터 장비 연동까지</strong> 영상 분석 모델을 직접 만들고 C++ 엔진과 엣지 장비에 연결합니다.</p>
