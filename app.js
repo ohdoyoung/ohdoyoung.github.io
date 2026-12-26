@@ -23,7 +23,58 @@ const selectButton = (buttons,b) => buttons.forEach(t=>t.setAttribute('aria-pres
 all('[data-icon]').forEach(i => i.innerHTML=icon(i.dataset.icon));
 all('[data-name]').forEach(n=>n.textContent=profile[n.dataset.name]);
 document.title = profile.name + " · " + profile.full + " — " + profile.role;
-$('#skills').innerHTML=tags(profile.skills);
+const skillIcons={
+  vision:'<path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M4 12q8-11 16 0-8 11-16 0Z"/><circle cx="12" cy="12" r="2"/>',
+  chart:'<path d="M3 3v18h18M7 17v-4m5 4V9m5 8v-6M6 9l6-5 5 3 4-4"/>',
+  code:'<path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/>',
+  chip:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+  server:'<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.1M6 17.5h.1M15 6.5h3m-3 11h3"/>',
+  data:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+  layout:'<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20M9 9v12M6 6h.1"/>',
+  pen:'<path d="m3 21 4-13 7-3 5 5-3 7zM3 21l7-7M14 5l3-3 5 5-3 3"/><circle cx="11.5" cy="12.5" r="2"/>',
+  phone:'<rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4m-3 14h2"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  cube:'<path d="m12 1 10 5.5v11L12 23 2 17.5v-11zm0 22V12L2 6.5M12 12l10-5.5"/>',
+  plug:'<path d="m9 15 6-6m-8 3-2 2a4 4 0 0 0 6 6l3-3M10 7l3-3a4 4 0 0 1 6 6l-2 2"/>',
+  box:'<path d="M7 18H6a5 5 0 0 1-1-10 7 7 0 0 1 14 2 4 4 0 0 1 0 8h-2m-5 4V10m-4 4 4-4 4 4"/>',
+  check:'<path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5zM8 12l3 3 5-6"/>'
+};
+function setupSkills(){
+  const field=$('#find-skill'),filters=$('.skill-areas'),grid=$('#skill-grid');
+  const areas=['전체',...new Set(skillGroups.map(g=>g.area))];
+  filters.innerHTML=areas.map(a=>'<button type="button" aria-controls="skill-grid">'+a+'</button>').join('');
+  const buttons=all('button',filters);
+  let current=0;
+  const normalize=s=>s.trim().toLowerCase().replace(/[\s_.·/-]/g,'');
+  const aliases={
+    "C++20":"cpp 씨플플","C#":"csharp","Python":"파이썬","Java":"자바","Swift":"스위프트",
+    "Vue 3":"Vue.js 뷰","React":"React.js 리액트","Flutter":"플러터","Next.js":"넥스트",
+    "TypeScript":"타입스크립트","JavaScript":"자바스크립트","Spring Boot":"스프링 부트",
+    "PyTorch":"파이토치","scikit-learn":"sklearn 사이킷런","FastAPI":"패스트API",
+    "Three.js":"ThreeJS 쓰리","PostgreSQL":"postgres 포스트그레스","Docker":"도커",
+    "SQLAlchemy":"SQL 알케미","MySQL":"마이에스큐엘","Kakao Maps API":"카카오맵 카카오 지도"
+  };
+  const matches=(name,q)=>normalize(name).includes(q)||!!(aliases[name]&&normalize(aliases[name]).includes(q));
+  const chips=(items,q)=>items.map(label=>'<span'+(q&&matches(label,q)?' class="matched"':'')+'>'+label+'</span>').join('');
+  function render(){
+    const q=normalize(field.value);
+    selectButton(buttons,buttons[current]);
+    const groups=skillGroups.filter(g=>(!current||g.area===areas[current])&&
+      (!q||[g.title,g.area,...g.primary,...g.tools].some(s=>matches(s,q))));
+    grid.innerHTML=groups.map(g=>`<article class="skill-set">
+      <h3><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${skillIcons[g.icon]}</svg>${g.title}</h3>
+      <p>${g.note}</p><div class="tags">${chips(g.primary,q)}</div>
+      <div class="skill-tools">${chips(g.tools,q)}</div>
+    </article>`).join('');
+    $('.skill-empty').hidden=!!groups.length;
+    $('.skill-status').textContent=groups.length+'개 분야 표시';
+  }
+  buttons.forEach((b,index)=>b.onclick=()=>{current=index;field.value='';render()});
+  field.oninput=()=>{if(field.value.trim())current=0;render()};
+  $('.skill-empty button').onclick=()=>{buttons[0].click();field.focus()};
+  render();
+}
+setupSkills();
 const jobs = profile.jobs.map(([period, place, role]) => `<div class="job"><span>${period}</span><strong>${place}</strong><p>${role}</p></div>`).join('');
 $('#jobs').innerHTML=jobs;
 $('#ghprofile').href=profile.github;
@@ -186,7 +237,8 @@ all('[data-resume]').forEach(b=>b.onclick=()=>{
     ${works.map(w=>'<strong>'+w.title+'</strong><p>'+w.cv+'</p>').join('')}
     <h4>팀 프로젝트</h4>
     <strong>MediBot</strong><p>Flutter 기반 복약 관리 앱의 UI·UX, 백엔드 API와 데이터베이스 구성을 담당했습니다.</p>
-    <h4>기술</h4><div class="tags">${tags(profile.skills)}</div>
+    <h4 class="cv-heading">주요 기술 <a href="https://ohdoyoung.github.io/#skills" target="_blank" rel="noopener">전체 기술 보기 ↗</a></h4>
+    <dl class="cv-skills">${resumeSkills.map(([name,items])=>'<div><dt>'+name+'</dt><dd>'+items+'</dd></div>').join('')}</dl>
     <button class="btn black" id="print">${icon('file')} 인쇄 / PDF 저장</button></div>`);
   $('#print').onclick=()=>window.print();
 });
