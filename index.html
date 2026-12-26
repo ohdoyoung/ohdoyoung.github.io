@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>오도영 · Doyoung Oh — AI Solutions Developer</title>
+  <meta name="description" content="오도영의 개발 포트폴리오. 컴퓨터 비전 모델과 C++ 엔진을 구현하고 엣지 장비와 웹 화면을 연결합니다.">
+  <link rel="canonical" href="https://ohdoyoung.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://ohdoyoung.github.io/">
+  <meta property="og:title" content="오도영 · Doyoung Oh — AI Solutions Developer">
+  <meta property="og:description" content="카메라가 읽은 움직임을 실시간 피드백으로 바꿉니다. 컴퓨터 비전과 엣지 AI, C++ 최적화 프로젝트를 소개합니다.">
+  <meta property="og:image" content="https://ohdoyoung.github.io/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="오도영의 포트폴리오 첫 화면과 주황색 레트로 컴퓨터">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Pretendard.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('doyoung-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <script defer src="content.js"></script>
+  <script defer src="demos.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="header">
+    <div class="wrap navbar">
+      <a class="logo" href="#home" aria-label="처음으로"><img src="assets/mark.svg" width="34" height="31" alt=""><span data-name="brand">Doyoung</span></a>
+      <nav id="nav" aria-label="주요 메뉴">
+        <a href="#projects">Projects</a><a href="#notes">Notes</a><a href="#playground">Side Projects</a><a href="#about">About</a>
+      </nav>
+      <div class="actions">
+        <button id="theme" class="iconbtn" aria-label="다크 모드"></button>
+        <a href="#contact" class="btn black contact"><i data-icon="chat"></i>Contact</a>
+        <button id="menu" class="iconbtn" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="home" class="hero">
+      <div class="intro">
+        <h1 lang="en">AI Solutions<br>Developer<span>.</span></h1>
+        <p>안녕하세요, AI 솔루션 개발자 <strong data-name="name">오도영</strong>입니다.<br><span data-name="intro">카메라가 읽은 움직임을 실시간 피드백으로 바꿉니다.</span></p>
+        <div class="ctas">
+          <a class="btn black" href="#projects"><i data-icon="stack"></i>프로젝트 보기</a>
+          <button class="btn outline" data-resume><i data-icon="file"></i>이력서 보기</button>
+        </div>
+      </div>
+      <div class="art">
+        <svg class="rays" viewBox="0 0 68 65" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 32Q10 20 14 5M23 39Q36 21 49 12M33 55L63 45"/>
+        </svg>
+        <svg class="shine" viewBox="0 0 60 64" aria-hidden="true"><path d="M31 1C34 23 40 29 59 32C39 35 34 42 30 63C27 42 21 35 1 32C21 28 26 23 31 1Z" fill="currentColor"/></svg>
+        <svg class="shine mini" viewBox="0 0 60 64" aria-hidden="true"><path d="M31 1C34 23 40 29 59 32C39 35 34 42 30 63C27 42 21 35 1 32C21 28 26 23 31 1Z" fill="currentColor"/></svg>
+        <button id="mascot" aria-label="컴퓨터 표정 바꾸기" title="클릭해서 표정을 바꿔보세요">
+          <img src="assets/pixel.webp" width="1254" height="1254" alt="주황색 레트로 컴퓨터와 키보드" draggable="false" fetchpriority="high">
+          <svg class="screen" viewBox="0 0 180 132" aria-hidden="true">
+            <g id="expression" fill="currentColor"></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+    <section class="block work" id="projects">
+      <div class="title">
+        <h2>Selected Projects</h2>
+        <div class="views" role="group" aria-label="프로젝트 보기 방식">
+          <button class="iconbtn" data-view="grid" aria-label="그리드로 보기" aria-pressed="true"><i data-icon="grid"></i></button>
+          <button class="iconbtn" data-view="list" aria-label="목록으로 보기" aria-pressed="false"><i data-icon="list"></i></button>
+        </div>
+      </div>
+      <div class="projects" id="cards"></div>
+    </section>
+    <section class="block split" id="notes">
+      <h2>Engineering <br>Notes</h2>
+      <div id="stories"></div>
+    </section>
+    <section class="block split" id="workflow">
+      <div><h2>AI Workflow</h2><p class="lead">마네킹 압박 한 번을 영상에서 찾아<br>깊이를 추정하고 검증하는 과정입니다.</p></div>
+      <div class="flow">
+        <div class="flowtabs" id="flowtabs"></div>
+        <div id="flowcontent" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="block" id="playground">
+      <div class="title"><h2>Side Projects</h2></div>
+      <div id="side"></div>
+    </section>
+    <section class="block split" id="about">
+      <div><h2>About Me</h2><p class="lead" data-name="bio"></p><button class="btn outline" data-resume><i data-icon="file"></i>이력서 보기</button></div>
+      <div class="history"><h3>Experience</h3><div id="jobs"></div><h3>Skills</h3><div class="tags" id="skills"></div></div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch<span>.</span></h2>
+      <div class="address"><a id="ghprofile" target="_blank" rel="noopener">github.com/ohdoyoung</a><button id="copy" class="iconbtn" aria-label="GitHub 주소 복사"><i data-icon="copy"></i></button></div>
+      <div class="base"><span>© 2026 <span data-name="full"></span></span><div><a id="blog" target="_blank" rel="noopener">Velog</a><a href="#home">맨 위로</a></div></div>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modtitle">
+    <div class="modbar"><h2 id="modtitle"></h2><button id="close" class="iconbtn" aria-label="닫기"><i data-icon="x"></i></button></div>
+    <div id="inside"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <noscript>프로젝트와 기술 노트를 보려면 자바스크립트를 켜주세요.</noscript>
+</body>
+</html>
