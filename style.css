@@ -114,6 +114,32 @@ summary:hover b{color:var(--brand)}
 /* The same five rows are used in the portfolio and the printable resume. */
 .skill-list,.cv-skills,.skill-line dd{margin:0}
 .skill-list{margin-top:32px}
+#modeling{padding-top:58px;margin-top:68px;border-top:1px solid var(--line)}
+#modeling-title{font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:700;line-height:1.12;letter-spacing:-.05em}
+.method-link{display:inline-flex;align-items:center;gap:8px;font-size:.94rem;font-weight:550;min-height:40px;color:var(--secondary)}
+.method-link span{font-size:1.17rem;color:var(--brand)}
+.method-link:hover{color:var(--brand)}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.4vw,38px)}
+.method-art{display:grid;place-items:center;background:radial-gradient(circle,var(--line) 1px,transparent 1.3px) center/14px 14px,var(--soft);border-radius:16px;padding:18px;margin-bottom:21px}
+.method-art svg{width:min(100%,240px);height:112px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.method-art .hot{color:var(--accent);stroke:currentColor}
+.methods p{line-height:1.68;letter-spacing:-.022em;color:var(--secondary);text-wrap:pretty}
+.methods .method-use{color:var(--brand);font-size:.875rem;font-weight:620}
+.methods h4{margin:3px 0 9px;font-size:clamp(1.32rem,1.85vw,1.62rem);letter-spacing:-.042em;font-weight:670;line-height:1.35}
+@media(max-width:900px){
+  #modeling{padding-top:40px;margin-top:46px}
+  .methods{grid-template-columns:1fr;gap:32px}
+  .methods article{display:grid;grid-template-columns:35% 1fr;column-gap:24px}
+  .method-art{grid-row:1/4;margin-bottom:0}
+}
+@media(max-width:650px){
+  .methods article{display:block}
+  .method-art{margin-bottom:15px;padding:12px}
+  .method-art svg{height:92px}
+  .method-link{font-size:.88rem}
+  #modeling-title{font-size:1.5rem}
+  .methods h4{margin:2px 0 6px}
+}
 .skill-line,.skill-line dd{display:grid;align-items:center;gap:12px}
 .skill-line{grid-template-columns:21% minmax(0,1fr);padding:24px 0;border-top:1px solid var(--line)}
 .skill-line:last-child{padding-bottom:0}
