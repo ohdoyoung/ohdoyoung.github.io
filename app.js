@@ -76,7 +76,7 @@ document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.comp
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}});
 const anchorLinks = all('#nav a');
 function activeNav(){
-  const current = all('main>section,footer').filter(s=>s.getBoundingClientRect().top<150).pop();
+  const current = all('main>section,#modeling,footer').filter(s=>s.getBoundingClientRect().top<150).pop();
   for (const a of anchorLinks) a.classList.toggle('current',a.hash==='#'+(current?.id==='workflow'?'notes':current?.id));
 }
 addEventListener('scroll',activeNav,{passive:true});
