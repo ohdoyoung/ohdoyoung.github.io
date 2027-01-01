@@ -20,12 +20,12 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Pretendard.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=photo1">
+  <link rel="stylesheet" href="style.css?v=rgb1">
   <script>try{if(localStorage.getItem('doyoung-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <script defer src="content.js?v=stack20"></script>
+  <script defer src="content.js?v=rgb1"></script>
   <script defer src="demos.js"></script>
-  <script defer src="app.js?v=photo1"></script>
-  <script defer src="models.js?v=photo1"></script>
+  <script defer src="app.js?v=rgb1"></script>
+  <script defer src="models.js?v=rgb1"></script>
   <script defer src="pixel-art.js"></script>
   <script defer src="pixel.js"></script>
 </head>
@@ -90,13 +90,6 @@
       <h2>Engineering <br>Notes</h2>
       <div id="stories"></div>
     </section>
-    <section class="block split" id="workflow">
-      <div><h2>AI Workflow</h2><p class="lead">마네킹 압박 한 번을 영상에서 찾아<br>깊이를 추정하고 검증하는 과정입니다.</p><a class="method-link" href="#modeling">8개 모델링 사례 <span aria-hidden="true">↓</span></a></div>
-      <div class="flow">
-        <div class="flowtabs" id="flowtabs"></div>
-        <div id="flowcontent" aria-live="polite"></div>
-      </div>
-    </section>
     <section class="block" id="playground">
       <div class="title"><h2>Side Projects</h2></div>
       <div id="side"></div>
@@ -114,7 +107,7 @@
       <section id="modeling" aria-labelledby="modeling-title">
         <div class="title">
           <h3 id="modeling-title">AI &amp; Machine Learning</h3>
-          <a class="method-link" href="#workflow">압박 분석 과정 <span aria-hidden="true">↑</span></a>
+          <span class="model-anchor" id="workflow"></span>
         </div>
         <div class="model-layout">
           <div class="model-list" role="navigation" aria-label="기법별 구현 사례"></div>

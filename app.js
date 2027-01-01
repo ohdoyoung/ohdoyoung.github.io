@@ -77,7 +77,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 const anchorLinks = all('#nav a');
 function activeNav(){
   const current = all('main>section,#modeling,footer').filter(s=>s.getBoundingClientRect().top<150).pop();
-  for (const a of anchorLinks) a.classList.toggle('current',a.hash==='#'+(current?.id==='workflow'?'notes':current?.id));
+  for (const a of anchorLinks) a.classList.toggle('current',a.hash==='#'+(current?.id));
 }
 addEventListener('scroll',activeNav,{passive:true});
 activeNav();
@@ -122,7 +122,6 @@ $('#cards').innerHTML=works.map(w=>`<button class="project" data-work="${w.id}" 
   <span aria-hidden="true"><span class="cover"><span class="media"><img src="assets/${w.id}-diagram.svg" width="1536" height="1024" alt=""></span></span></span>
   <span class="info"><b>${w.title}</b><span class="tagline">${w.tagline}</span><span class="tags">${tags(w.stack)}</span></span></button>`).join('');
 const diagrams = {
-  motion:['연속 영상','움직임 추적','압박 깊이 추정'],
   edge:['실습 영상','Jetson 검출','Spark 판정'],
   capture:['다중 촬영','재생 시점 동기화','선택 전송'],
   medibot:['일정 등록','복약 알림','기록 확인'],
@@ -141,14 +140,7 @@ viewButtons.forEach(b=>b.onclick=()=>{
   $('#cards').classList.toggle('list',b.dataset.view==='list');
 });
 $('#stories').innerHTML=works.map((w,i)=>`<details><summary><span>${w.title} · ${w.type}</span><b>${w.note}</b>${icon('plus',23)}</summary>${article(w.notes)}<button class="btn outline" data-work="${w.id}" data-visual>${w.title} 시각화 보기</button></details>`).join('');
-$('#flowtabs').innerHTML=flow.map((step,i)=>`<button data-step="${i}">${step[0]}</button>`).join('');
-const steps=all('[data-step]');
-steps.forEach((b,i)=>b.onclick=()=>{
-  selectButton(steps,b);
-  const [,title,body,aside]=flow[i];
-  $('#flowcontent').innerHTML=`<h3>${title}</h3><p>${body}</p><aside>${aside}</aside>`;
-});
-steps[0].click();
+
 
 const dialog=$('#modal'), inside=$('#inside');
 let cleanup;
@@ -169,17 +161,21 @@ dialog.onclick=e=>{
 dialog.onclose=()=>{clearDemo();inside.replaceChildren()};
 const pages = [...works,...sideProjects];
 const demoLabels = {edge:'연결 시뮬레이션',capture:'동기화 체험',medibot:'화면 체험',ink:'문양 그리기'};
+function motionResults(){
+  return `<div class="depth-results">
+    <div class="stats"><div><b>2.95 mm</b><span>깊이 평균 절대오차</span></div><div><b>98.9%</b><span>깊이 측정률</span></div></div>
+    <div class="depth-count"><b>녹화 32경기</b><span>총 1,633회</span></div>
+    <div class="depth-bar" aria-hidden="true"></div>
+    <div class="depth-count"><span>측정 1,615회</span><span>미측정 18회</span></div>
+    <p class="model-note">별도로 확보한 마네킹 녹화 영상으로 평가했습니다. 평균 절대오차는 깊이가 측정된 1,615회를 기준으로 계산했습니다.</p>
+  </div>`;
+}
 function openMotion(w,fromNotes){
   const chapters=[
     {
-      name:'모델 구현',
-      intro:'마네킹을 누르는 영상을 분석해 가슴압박 시점과 깊이를 추정하는 cpr_motion을 직접 구현했습니다.',
-      stack:['Optical Flow','Feature Fusion','CNN Ensemble'],
-      body:projectFigure(w)+article([
-        ['영상에서 압박 한 번 찾기','옵티컬 플로우로 손과 마네킹의 움직임을 추적했습니다. 손이 내려가기 시작한 순간과 가장 깊이 눌린 순간을 찾고, 압박 전후 20프레임을 분석했습니다.'],
-        ['CNN 7개로 깊이 추정하기','움직임과 윤곽을 따로 분석한 모델 3개, 같은 위치에서 두 특징을 결합한 모델 3개, 움직임만 읽는 모델 1개를 구성했습니다. 각 예측값을 깊이 구간의 경계에서 보정해 최종 깊이를 계산했습니다.']
-      ])+`<div class="stats"><div><b>2.95 mm</b><span>깊이 평균 절대오차</span></div><div><b>1,615회</b><span>전체 1,633회 중 깊이 측정</span></div></div>
-      <p class="model-note">학습과 모델 선택에 쓰지 않은 녹화 32경기에서 평가했습니다. 오차는 미측정 18회를 제외하고 계산했습니다.</p>`
+      name:'모델 성능',
+      intro:w.summary,
+      body:motionResults()
     },
     {
       name:'C++ 최적화',
@@ -200,8 +196,8 @@ function openMotion(w,fromNotes){
     const c=chapters[i];
     selectButton(tabs,tabs[i]);
     panel.innerHTML=`<p class="description">${c.intro}</p>${c.body}
-      <div class="tags">${tags(c.stack)}</div>
-      <div class="chapter-nav"><span>${i+1} / 2</span><button class="btn ${i?'outline':'black'}">${i?'← 모델 구현':'C++ 최적화 →'}</button></div>`;
+      ${c.stack?'<div class="tags">'+tags(c.stack)+'</div>':''}
+      <div class="chapter-nav"><span>${i+1} / 2</span><button class="btn ${i?'outline':'black'}">${i?'← 모델 성능':'C++ 최적화 →'}</button></div>`;
     if(i) demos.motion($('.example',panel));
     $('.chapter-nav button',panel).onclick=()=>{show(1-i);tabs[1-i].focus({preventScroll:true})};
     dialog.scrollTop=0;

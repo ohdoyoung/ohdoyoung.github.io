@@ -3,24 +3,13 @@
 const groups = [
   {name:'Computer Vision', short:'Vision', key:'vision', cases:[
     {
-      id:'modeling', label:'Optical Flow · CNN 앙상블',
-      context:'소생의 달인 · cpr_motion', title:'가슴압박 한 번의 깊이를 영상에서 추정하기',
-      intro:'손과 마네킹의 움직임으로 압박 구간을 찾았습니다. 움직임과 윤곽을 서로 다른 방식으로 결합한 CNN 7개의 예측을 모아 깊이를 추정하는 cpr_motion을 직접 구현했습니다.',
-      steps:[
-        ['flow','Optical Flow','압박 전후 20프레임'],
-        ['fusion','Feature Fusion','움직임과 윤곽 결합'],
-        ['ensemble','CNN 앙상블','깊이 예측값 7개'],
-        ['gauge','경계별 보정','최종 깊이 출력']
-      ],
-      metrics:[['2.95 mm','추정 깊이 평균 절대오차'],['1,615 / 1,633회','깊이가 나온 압박'],['18회','미측정 압박']],
-      detail:'학습과 모델 선택에서 제외한 마네킹 녹화 32경기로 평가했습니다. 오차는 깊이가 나온 1,615회만 대상으로 계산했습니다.',
-      branches:[['특징별 요약','움직임과 윤곽을 따로 요약한 뒤 연결',3],['위치별 결합','같은 위치의 두 특징과 두 값의 곱을 결합',3],['움직임 단독','점이 이동한 정보만 입력',1]],
-      extra:'7개 모델의 깊이 예측값을 두 경계에서 각각 보정했습니다. 보정식은 데이터를 네 묶음으로 나누고 각 묶음을 학습에서 제외한 채 얻은 예측값으로 만들었습니다.',
-      more:'CNN 7개의 내부 구조와 보정 방법'
+      id:'modeling', label:'단안 RGB 깊이 예측',
+      context:'소생의 달인', title:'가슴압박 깊이 예측',
+      intro:works[0].summary
     },
     {
       id:'modeling-depth', label:'YOLO26m Depth',
-      context:'소생의 달인 · 거리 추정 실험', title:'깊이 카메라로 RGB 모델 미세조정하기',
+      context:'카메라 거리 추정 실험', title:'깊이 카메라로 RGB 모델 미세조정하기',
       intro:'D435i로 촬영한 RGB 영상과 실측 깊이를 같은 위치에 맞췄습니다. 사전 학습된 YOLO26m Depth를 미세조정하고 카메라에서 물체까지의 거리 오차를 비교했습니다.',
       steps:[
         ['camera','D435i','RGB·깊이 966쌍'],
@@ -29,27 +18,12 @@ const groups = [
         ['depth','깊이 지도','픽셀별 거리 추정']
       ],
       compare:{label:'전체 거리 평균 절대오차',unit:'mm',rows:[['사전 학습',420],['미세조정 후',94]]},
-      detail:'같은 촬영 조건의 검증 데이터에서 손까지의 거리 오차도 127&nbsp;mm에서 65&nbsp;mm로 줄었습니다. 이 수치는 물체까지의 거리 기준이며, 가슴압박 깊이는 별도로 평가했습니다.',
+      detail:'같은 촬영 조건의 검증 데이터에서 손까지의 거리 오차도 127&nbsp;mm에서 65&nbsp;mm로 줄었습니다. 카메라에서 물체까지의 거리를 평가한 결과입니다.',
       more:'데이터 분할과 실험 한계',
       extra:'같은 녹화의 장면이 학습과 검증에 섞이지 않게 나눴습니다. 검증 데이터는 모델 선택과 배율 보정에도 사용했습니다. 카메라 각도와 거리가 바뀌는 실험에서는 오차가 커져 현장 적용을 보류했습니다.'
     }
   ]},
   {name:'Machine Learning', short:'ML', key:'ml', cases:[
-    {
-      id:'modeling-tcn', label:'TCN · ExtraTrees',
-      context:'소생의 달인 · 초기 시계열 모델', title:'압박 시점과 깊이를 두 모델로 나눠 계산하기',
-      intro:'TCN으로 손이 가장 깊이 내려간 시점을 찾았습니다. 그 전후의 움직임과 최근 압박 이력으로 ExtraTrees를 재학습하고, 두 모델의 추론 과정을 C++ 엔진으로 옮겼습니다.',
-      steps:[
-        ['signal','시계열 입력','프레임별 움직임'],
-        ['peak','TCN','압박 시점 검출'],
-        ['features','특징 추출','현재·중앙값·차이'],
-        ['forest','ExtraTrees','깊이 후보별 점수']
-      ],
-      metrics:[['167 / 167건','압박 시점 일치'],['156 / 156건','정수 깊이 일치'],['1,668개','깊이 모델 입력 특징']],
-      detail:'같은 녹화 두 경기를 개발 PC와 ARM 보드에서 재생해 출력을 비교했습니다. 일치 건수는 C++ 이식 결과를 검증한 값입니다.',
-      more:'특징을 줄였을 때 생긴 변화',
-      extra:'현재 특징 556개와 최근 중앙값, 두 값의 차이를 묶었습니다. 별도 22경기에서 밝기와 무늬 등의 특징을 제외하고 재학습하자 센서 기준 ±6 mm 이내 적중률이 28.0%에서 23.3%로 낮아졌습니다. 이 실험에는 미검출 압박도 포함했습니다.'
-    },
     {
       id:'modeling-forest', label:'Random Forest',
       context:'습관 추천 · 분류 실험', title:'습관 기록에서 추천 여부 분류하기',
@@ -81,23 +55,8 @@ const groups = [
   ]},
   {name:'Edge AI & Optimization', short:'Edge AI', key:'edge', cases:[
     {
-      id:'modeling-int8', label:'INT8 양자화 · ONNX',
-      context:'소생의 달인 · 모델 경량화 실험', title:'두 깊이 모델의 저장 용량 줄이기',
-      intro:'학습용 영상에서 뽑은 프레임으로 수치 범위를 정했습니다. ONNX Runtime에서 합성곱과 완전연결층에 정적 양자화를 적용해 압박 깊이 모델 두 개의 파일 크기를 합계 약 63% 줄였습니다.',
-      steps:[
-        ['layers','FP32 모델','깊이 모델 2개'],
-        ['signal','범위 보정','학습용 512프레임'],
-        ['int8','INT8 양자화','채널별 가중치'],
-        ['compare','출력 비교','별도 녹화 22경기']
-      ],
-      compare:{label:'ONNX 파일 2개 합산 크기',unit:'B',rows:[['FP32',845245],['INT8',308625]]},
-      detail:'준비한 입력으로 PC의 CPU 한 스레드에서 두 모델을 순차 실행했습니다. 처리시간 중앙값은 0.386 ms에서 0.381 ms로 비슷했습니다.',
-      more:'두 모델의 출력을 합치면 오차가 줄었을까?',
-      extra:'공통으로 비교할 수 있는 압박 1,059회에서 두 INT8 모델의 예측을 단순 평균하자 RGB 모델 단독보다 평균 절대오차가 4.67 mm에서 4.57 mm로 줄었습니다. 반면 깊은 압박을 맞힌 횟수는 17회에서 1회로 줄었습니다.'
-    },
-    {
       id:'modeling-pose', label:'혼합 정밀도 · ROCK 5C',
-      context:'소생의 달인 · 엣지 추론 최적화', title:'포즈 모델이 한 프레임을 처리하는 시간 줄이기',
+      context:'엣지 추론 최적화', title:'포즈 모델이 한 프레임을 처리하는 시간 줄이기',
       intro:'ROCK 5C에서 YOLO 포즈 모델을 FP16에서 INT8과 FP16을 함께 쓰는 모델로 교체했습니다. 장비의 비전 처리 로그로 프레임당 처리시간을 비교했습니다.',
       steps:[
         ['camera','카메라','영상 프레임'],
@@ -134,13 +93,6 @@ const dot = (x,y,r=3,fill='var(--accent)') => `<circle cx="${x}" cy="${y}" r="${
 const path = (d,hot=false) => `<path d="${d}"${hot?' stroke="var(--accent)"':''}/>`;
 const trace = 'M6 42h8l8-18 9 28 10-42 10 44 8-27 8 15h19';
 const art = {
-  flow:repeat(15,i=>{
-    const col=i%5, angle=[20,55,90,125,160][col];
-    return `<g transform="translate(${10+18*col} ${8+19*Math.floor(i/5)}) rotate(${angle})">${dot(0,0,2.3,col===2?'var(--accent)':'currentColor')}${path('M1 0h12m-4-4 4 4-4 4',col===2)}</g>`;
-  }),
-  fusion:rect(6,7,24,22)+rect(6,39,24,22)+path('M12 15h11m-4-4 4 4-4 4m-6 4h8M11 54l6-9 8 10',true)+path('M31 18h7l12 16-12 16h-7M50 34h9')+rect(59,19,28,30)+path('M66 28h13m-6-5 6 5-6 5m-8 10 6-8 10 8',true)+dot(50,34),
-  ensemble:repeat(7,i=>path(`M7 34 30 ${7+i*9}H53L79 34`)+rect(30,4+i*9,23,6,2,i%2?'var(--bg)':'var(--accent)'))+dot(7,34,4,'currentColor')+dot(79,34,7)+path('M76 34h6m-3-3v6').replace('<path','<path stroke="#fff"'),
-  gauge:rect(29,6,32,55,4)+repeat(7,i=>path(`M30 ${13+7*i}h${i%2?7:13}`))+path('M11 16v26m-5-5 5 5 5-5M51 42h30m-6-5-6 5 6 5',true)+dot(51,42,4),
   camera:rect(6,17,80,34,9)+[20,46,72].map((x,i)=>`<circle cx="${x}" cy="34" r="${i===1?9:6}"/>`+dot(x,34,i===1?4:2)).join('')+path('M46 51v8m-15 0h30'),
   split:rect(5,22,18,24)+path('M23 34h10V17h15m-15 17v17h15')+repeat(4,i=>rect(46+i*8,7,16,20,2,i===3?'var(--accent)':'var(--bg)'))+rect(46,41,16,20)+dot(33,34),
   layers:repeat(4,i=>`<path d="M${9+16*i} 18l22-12v42l-22 13z" fill="${i===3?'var(--accent)':'var(--bg)'}"/>`),
@@ -194,13 +146,6 @@ function measurements(item) {
   }
   return `<dl class="model-metrics">${item.metrics.map(([n,label])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 }
-function branchView(branches){
-  return `<figure class="model-branches">
-    <figcaption>가슴압박 1회에서 얻은 움직임과 윤곽</figcaption>
-    <div>${branches.map(([name,body,count])=>`<div><b>${name}</b><small>${body}</small><strong>CNN × ${count}</strong></div>`).join('')}</div>
-    <b>깊이 예측값 7개 → 경계별 보정 → 최종 깊이</b>
-  </figure>`;
-}
 function display(item){
   const group=groups.find(g=>g.cases.includes(item));
   chooser.value=item.id;
@@ -216,15 +161,19 @@ function display(item){
     <p class="model-caption">${item.context}</p>
     <h4>${item.title}</h4>
     <p>${item.intro}</p>
-    <ol class="model-stages" aria-label="모델 구조와 처리 순서">
+    ${item.steps?renderSteps(item):motionResults()}
+  `;
+}
+function renderSteps(item){
+  return `<ol class="model-stages" aria-label="모델 구조와 처리 순서">
       ${item.steps.map(([key,label,caption])=>`<li>${symbol(key)}<div><b>${label}</b><span>${caption}</span></div></li>`).join('')}
     </ol>
     ${measurements(item)}
     <p class="model-note">${item.detail}</p>
-    ${item.extra?`<details class="model-extra"><summary>${item.more}</summary>${item.branches?branchView(item.branches):''}<p>${item.extra}</p></details>`:''}
+    ${item.extra?`<details class="model-extra"><summary>${item.more}</summary><p>${item.extra}</p></details>`:''}
     ${item.source?`<a class="model-source" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${item.source[0]} ↗</a>`:''}`;
 }
-const chosen = ()=>items.find(item=>location.hash==='#'+item.id);
+const chosen = ()=>location.hash==='#workflow'?items[0]:items.find(item=>location.hash==='#'+item.id);
 display(chosen()||items[0]);
 window.addEventListener('hashchange',()=>{
   const item=chosen();
