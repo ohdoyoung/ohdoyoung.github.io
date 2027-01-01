@@ -1,27 +1,34 @@
-// Pixel grows on the owner's PC. The public profile supplies only a level.
+// Public milestones only. Exact usage never reaches the browser.
 (() => {
   const levelText=$('#pixel-caption b');
   const storageKey='doyoung-pixel-level';
   const valid=n=>Number.isSafeInteger(n)&&n>=1&&n<=9999;
-  let level=27;
+  const tokensText=$('.pixel-tokens');
+  const tokensKey='doyoung-pixel-billions';
+  const validB=n=>Number.isSafeInteger(n)&&n>0&&n<=99999;
+  let level=103,billions=10;
   try {
     const saved=Number(localStorage.getItem(storageKey));
     if(valid(saved))level=Math.max(level,saved);
+    const cachedB=Number(localStorage.getItem(tokensKey));
+    if(validB(cachedB))billions=Math.max(billions,cachedB);
   } catch {}
   const accessory=n=>'<svg aria-hidden="true" viewBox="0 0 88 66">'+pixelLook(n).art+'</svg>';
   function redraw(){
     $('.hat',mascot).innerHTML=accessory(level);
     levelText.textContent='Lv. '+level;
+    tokensText.textContent=billions+'B+ Tokens';
   }
   redraw();
   if(location.protocol==='https:' || location.protocol==='http:'){
     fetch('https://raw.githubusercontent.com/ohdoyoung/ohdoyoung/main/level.json',{
       credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'
     }).then(r=>r.ok?r.json():null).then(data=>{
-      if(!valid(data?.level)||data.level<=level)return;
-      level=data.level;
+      if(!valid(data?.level))return;
+      level=Math.max(level,data.level);
+      if(validB(data.tokenBillions))billions=Math.max(billions,data.tokenBillions);
       redraw();
-      try{localStorage.setItem(storageKey,level)}catch{}
+      try{localStorage.setItem(storageKey,level);localStorage.setItem(tokensKey,billions)}catch{}
     }).catch(()=>{}); // GitHub may be unavailable. Keep the last verified appearance.
   }
   function burst(el){

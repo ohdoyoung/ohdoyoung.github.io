@@ -447,6 +447,11 @@ pre{background:#18181a;color:#fff9e9;padding:20px;max-height:42vh;white-space:pr
 .pixel-caption{position:absolute;display:flex;align-items:center;gap:5px 13px;color:var(--secondary);font-size:.9rem;line-height:1.52;letter-spacing:-.025em}
 .pixel-name{display:inline-flex;align-items:center;gap:6px;font-size:.98rem;letter-spacing:-.04em;color:var(--ink);font-weight:750;white-space:nowrap}
 .pixel-name b{color:var(--brand)}
+.pixel-tokens{white-space:nowrap;font-size:.8rem;font-weight:650;letter-spacing:-.015em;color:var(--secondary);font-variant-numeric:tabular-nums}
+@media(max-width:1139px){
+  .pixel-caption>span:last-child{flex-basis:100%}
+  .pixel-tokens{border-left:1px solid var(--line);padding-left:12px}
+}
 #pixel{scroll-margin-top:50px}
 @media(min-width:1140px){
   #mascot{left:-8%}
